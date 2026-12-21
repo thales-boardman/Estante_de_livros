@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Book {
+  id                String    @id @default(cuid()) @db.VarChar(30)
+  title             String    @db.VarChar(180)
+  author            String    @db.VarChar(160)
+  genre             String?   @db.VarChar(80)
+  publicationYear   Int?      @map("publication_year") @db.SmallInt
+  coverUrl          String?   @map("cover_url") @db.VarChar(2048)
+  coverKey          String?   @map("cover_key") @db.VarChar(1024)
+  readingFinishedAt DateTime? @map("reading_finished_at") @db.Date
+  rating            Decimal?  @db.Decimal(2, 1)
+  review            String?   @db.Text
+  favoritePart      String?   @map("favorite_part") @db.Text
+  notes             String?   @db.Text
+  isFavorite        Boolean   @default(false) @map("is_favorite")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([genre])
+  @@index([isFavorite])
+  @@index([createdAt])
+  @@index([rating])
+  @@map("books")
+}

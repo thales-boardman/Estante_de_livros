@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.neon
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/src/generated/prisma/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
