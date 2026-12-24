@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
 import { AdminRoute } from './components/AdminRoute'
 import { SiteHeader } from './components/SiteHeader'
@@ -9,6 +10,16 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 function App() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem('rspa_redirect_path')
+    if (saved) {
+      sessionStorage.removeItem('rspa_redirect_path')
+      navigate(saved, { replace: true })
+    }
+  }, [navigate])
+
   return (
     <BrowserRouter>
       <SiteHeader />

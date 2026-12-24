@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca Pessoal</title>
+  </head>
+  <body>
+    <script>
+      // SPA fallback for GitHub Pages
+      // Preserves the original path so React Router can render the correct route
+      (function () {
+        var base = '/Estante_de_livros/';
+        var path = window.location.pathname;
+
+        if (path.startsWith(base)) {
+          var route = path.slice(base.length) || '/';
+          sessionStorage.setItem('rspa_redirect_path', route);
+        }
+
+        window.location.replace(base + 'index.html');
+      })();
+    </script>
+  </body>
+</html>
