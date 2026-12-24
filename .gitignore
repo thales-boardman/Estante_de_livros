@@ -10,5 +10,6 @@ backend/uploads/*
 backend/src/generated/prisma/
 *.tsbuildinfo
 senha admin.txt
+Senha admin - não colocar no GIT.txt
 .DS_Store
 Thumbs.db
