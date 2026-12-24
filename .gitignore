@@ -9,5 +9,6 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 backend/src/generated/prisma/
 *.tsbuildinfo
+senha admin.txt
 .DS_Store
 Thumbs.db
